@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="_24Game.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:_24Game"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="24 Game">
+
+    <Grid Padding="12,4,12,4" Background="#1A5C32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Viewbox Grid.Row="0" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Top">
+            <StackPanel Spacing="8" Margin="0,8,0,0">
+                <!-- 工具栏 -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="8">
+                    <Button x:Name="DealButton" Click="OnDealClick" ToolTipService.ToolTip="Deal"
+                            FontSize="28" Padding="0" Margin="0,0,0,0" BorderThickness="0" Background="Transparent"
+                            VerticalAlignment="Center">🎴</Button>
+                    <Button x:Name="SolutionButton" Click="OnSolutionClick" ToolTipService.ToolTip="Show Solution"
+                            FontSize="28" Padding="0" Margin="0,0,0,0" BorderThickness="0" Background="Transparent"
+                            VerticalAlignment="Center">💡</Button>
+                </StackPanel>
+
+                <!-- 4 张牌容器 -->
+                <StackPanel x:Name="CardPanel" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Viewbox>
+
+        <!-- 答案显示 - 右上角 -->
+        <Border x:Name="SolutionBorder" Background="#40000000" CornerRadius="8" Padding="14,8,14,8"
+                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,4,0" Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="💡" FontSize="16" VerticalAlignment="Center"/>
+                <TextBlock x:Name="SolutionText" FontSize="15" Foreground="White"
+                           FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

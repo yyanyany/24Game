@@ -1,0 +1,16 @@
+# Build outputs
+target/
+.vs/
+
+# User-specific files
+*.vcxproj.user
+*.suo
+*.user
+
+# NuGet packages (restored on build)
+packages/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

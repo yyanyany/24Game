@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Attach to 24Game",
+      "type": "cppvsdbg",
+      "request": "attach",
+      "processId": "${command:pickProcess}"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug 24Game",
+      "configurations": ["Attach to 24Game"],
+      "preLaunchTask": "Launch App for Debug"
+    }
+  ]
+}

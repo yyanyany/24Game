@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build",
+      "type": "shell",
+      "command": "call \"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\Common7\\Tools\\VsDevCmd.bat\" -arch=amd64 >nul 2>&1 && msbuild \"d:\\Projects\\24Game\\24Game.slnx\" /p:Configuration=Debug /p:Platform=x64 /m",
+      "options": {
+        "shell": {
+          "executable": "cmd.exe",
+          "args": ["/c"]
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile",
+      "detail": "Build 24Game (Debug|x64)"
+    },
+    {
+      "label": "Register App",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "Add-AppxPackage -Register 'd:\\Projects\\24Game\\target\\x64\\Debug\\24Game\\AppxManifest.xml'"
+      ],
+      "dependsOn": "Build",
+      "detail": "Register MSIX package for development"
+    },
+    {
+      "label": "Run",
+      "type": "shell",
+      "command": "explorer.exe",
+      "args": [
+        "shell:AppsFolder\\59a3298e-f400-4c42-9776-53a8ef10723f_hfypsjjwg3dbe!App"
+      ],
+      "dependsOn": "Register App",
+      "detail": "Build, register, and launch 24Game app"
+    },
+    {
+      "label": "Launch App for Debug",
+      "type": "shell",
+      "command": "call \"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\Common7\\Tools\\VsDevCmd.bat\" -arch=amd64 >nul 2>&1 && msbuild \"d:\\Projects\\24Game\\24Game.slnx\" /p:Configuration=Debug /p:Platform=x64 /m && powershell -Command \"Add-AppxPackage -Register 'd:\\Projects\\24Game\\target\\x64\\Debug\\24Game\\AppxManifest.xml'\" & explorer.exe shell:AppsFolder\\59a3298e-f400-4c42-9776-53a8ef10723f_hfypsjjwg3dbe!App & ping -n 4 127.0.0.1 >nul",
+      "options": {
+        "shell": {
+          "executable": "cmd.exe",
+          "args": ["/c"]
+        }
+      },
+      "problemMatcher": "$msCompile",
+      "detail": "Build, register, launch app, and wait"
+    }
+  ]
+}
